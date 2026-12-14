@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050b13">
 <title>یک راز برای دنیا | نسخه یخی</title>
 <style>
-:root{--bg:#050b13;--panel:rgba(12,27,42,.82);--line:rgba(135,218,255,.25);--ice:#9be7ff;--ice2:#dff8ff;--muted:#9bb9c9}
+:root{--bg:#050b13;--panel:rgba(12,27,42,.86);--line:rgba(135,218,255,.25);--ice:#9be7ff;--ice2:#dff8ff;--muted:#9bb9c9}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#15334a 0,#091522 42%,#03070d 100%);color:#eafaff;font-family:Tahoma,Arial,sans-serif;overflow-x:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
@@ -48,7 +48,6 @@ h2{font-size:clamp(21px,4.7vw,29px);margin:0 0 13px;color:#e3f8ff}
 .letter{width:42px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;color:#4f7488;background:#081725;font-weight:bold;font-size:20px}
 .letter.on{color:#e5faff;border-color:#a6eaff;text-shadow:0 0 14px #83dcff;box-shadow:0 0 18px rgba(113,211,255,.13)}
 .final{font-size:clamp(18px,4.3vw,24px);line-height:2.25;color:#eafaff;text-align:center;white-space:pre-line}
-.hidden{display:none!important}
 .footer{text-align:center;color:#648397;font-size:11px;margin-top:22px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -64,8 +63,7 @@ h2{font-size:clamp(21px,4.7vw,29px);margin:0 0 13px;color:#e3f8ff}
   </div>
  </div>
  <section class="hero" id="welcome">
-  <div class="crystal">❄</div>
-  <div class="brand">A SECRET FOR DUNYA</div>
+  <div class="crystal">❄</div><div class="brand">A SECRET FOR DUNYA</div>
   <h1>یک راز میان برف‌ها</h1>
   <p class="sub">بیست ایستگاه کوچک؛ پر از نشانه، انتخاب و رازهای پنهان.<br>آماده‌ای مسیر یخی رو شروع کنی؟</p>
   <button class="primary" id="start">شروع ماجرا</button>
@@ -73,17 +71,13 @@ h2{font-size:clamp(21px,4.7vw,29px);margin:0 0 13px;color:#e3f8ff}
  <section class="panel" id="game">
   <div class="progress-head"><span id="counter">مرحله ۱ از ۲۰</span><span id="percent">۵٪</span></div>
   <div class="track"><div class="fill" id="fill"></div></div>
-  <div class="stage-no" id="stageNo">STAGE 01</div>
-  <h2 id="title"></h2>
-  <div class="prompt" id="prompt"></div>
-  <div class="answer-area" id="answers"></div>
-  <div class="feedback" id="feedback" aria-live="polite"></div>
-  <div class="letters" id="letters" aria-label="حروف نام پنهان"></div>
+  <div class="stage-no" id="stageNo">STAGE 01</div><h2 id="title"></h2>
+  <div class="prompt" id="prompt"></div><div class="answer-area" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div><div class="letters" id="letters" aria-label="حروف نام پنهان"></div>
   <div class="actions"><span class="hint" id="hint">هر انتخاب، نشانی از مسیر است.</span><button class="next" id="next" disabled>ادامه ←</button></div>
  </section>
  <section class="panel" id="ending">
-  <div class="crystal" style="text-align:center">✧ ❄ ✧</div>
-  <div class="brand" style="text-align:center">THE LAST SECRET</div>
+  <div class="crystal" style="text-align:center">✧ ❄ ✧</div><div class="brand" style="text-align:center">THE LAST SECRET</div>
   <h2 style="text-align:center;margin:15px 0 22px">همه‌ی حروف کنار هم قرار گرفتند...</h2>
   <div class="letters"><span class="letter on">D</span><span class="letter on">U</span><span class="letter on">N</span><span class="letter on">Y</span><span class="letter on">A</span></div>
   <p class="final">عا نمیدونم خوشت میاد یا نه ولی میترسیدم اینو بهت بگم پس وقتی خوابم اینو میبینی
@@ -119,24 +113,45 @@ const stages=[
 const faDigits=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 let index=0,chosen=false,unlocked=0;
 const $=id=>document.getElementById(id);
-function renderLetters(){ $("letters").innerHTML="DUNYA".split("").map((c,i)=>`<span class="letter ${i<unlocked?"on":""}">${i<unlocked?c:"·"}</span>`).join("");}
+function renderLetters(){$("letters").innerHTML="DUNYA".split("").map((c,i)=>`<span class="letter ${i<unlocked?"on":""}">${i<unlocked?c:"·"}</span>`).join("");}
 function showStage(){
  const s=stages[index];chosen=false;$("next").disabled=true;$("feedback").textContent="";$("title").textContent=s.t;$("prompt").textContent=s.p;
- $("stageNo").textContent="STAGE "+String(index+1).padStart(2,"0");
- $("counter").textContent=`مرحله ${faDigits(index+1)} از ۲۰`;
- $("percent").textContent=faDigits(Math.round((index+1)/20*100))+"٪";
- $("fill").style.width=((index+1)/20*100)+"%";$("answers").innerHTML="";
- if(s.input){let inp=document.createElement("input");inp.className="text-answer";inp.placeholder=s.placeholder;inp.autocomplete="off";inp.addEventListener("input",()=>{chosen= s.accept.some(x=>inp.value.trim().replace(/\s/g,"")===x.replace(/\s/g,""));$("next").disabled=!chosen;});$("answers").append(inp);}
+ $("stageNo").textContent="STAGE "+String(index+1).padStart(2,"0");$("counter").textContent=`مرحله ${faDigits(index+1)} از ۲۰`;
+ $("percent").textContent=faDigits(Math.round((index+1)/20*100))+"٪";$("fill").style.width=((index+1)/20*100)+"%";$("answers").innerHTML="";
+ if(s.input){let inp=document.createElement("input");inp.className="text-answer";inp.placeholder=s.placeholder;inp.autocomplete="off";inp.addEventListener("input",()=>{chosen=s.accept.some(x=>inp.value.trim().replace(/\s/g,"")===x.replace(/\s/g,""));$("next").disabled=!chosen;});$("answers").append(inp);}
  else s.o.forEach((v,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>{[...$("answers").children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected");chosen=true;$("next").disabled=false;};$("answers").append(b);});
  $("hint").textContent="هر انتخاب، نشانی از مسیر است.";renderLetters();
 }
 $("start").onclick=()=>{$("welcome").style.display="none";$("game").style.display="block";showStage();};
-$("next").onclick=()=>{if(!chosen)return;const s=stages[index];$("feedback").textContent=s.f;unlocked=Math.min(5,Math.floor((index+1)/4));renderLetters();$("next").disabled=true;$("next").textContent=index===19?"دیدن پیام پایانی":"ادامه ←";
- setTimeout(()=>{index++;if(index>=stages.length){$("game").style.display="none";$("ending").style.display="block";}else{$("next").textContent="ادامه ←";showStage();}},650);};
+$("next").onclick=()=>{if(!chosen)return;const s=stages[index];$("feedback").textContent=s.f;unlocked=Math.min(5,Math.floor((index+1)/4));renderLetters();$("next").disabled=true;$("next").textContent=index===19?"دیدن پیام پایانی":"ادامه ←";setTimeout(()=>{index++;if(index>=stages.length){$("game").style.display="none";$("ending").style.display="block";}else{$("next").textContent="ادامه ←";showStage();}},650);};
 $("again").onclick=()=>{index=0;unlocked=0;$("ending").style.display="none";$("game").style.display="none";$("welcome").style.display="block";};
-let sound=false,audioCtx=null,source=null,gain=null,noiseBuffer=null;
-function toggleSound(){sound=!sound;$("soundBtn").textContent="صدا: "+(sound?"روشن":"خاموش");if(sound){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();if(!source){let len=audioCtx.sampleRate*3;noiseBuffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);let data=noiseBuffer.getChannelData(0);for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*.35;source=audioCtx.createBufferSource();source.buffer=noiseBuffer;source.loop=true;let filter=audioCtx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=420;gain=audioCtx.createGain();gain.gain.value=.025;source.connect(filter).connect(gain).connect(audioCtx.destination);source.start();}}catch(e){sound=false;$("soundBtn").textContent="صدا در دسترس نیست";}}else if(gain)gain.gain.setTargetAtTime(0,audioCtx.currentTime,.08);}
-$("soundBtn").onclick=toggleSound;
+
+/* صدای باد: ساخت و فعال‌سازی فقط پس از لمس دکمه، سازگارتر با مرورگر موبایل */
+let soundOn=false,audioCtx=null,noiseSource=null,windGain=null;
+async function toggleSound(){
+ const btn=$("soundBtn");
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){btn.textContent="صدا پشتیبانی نمی‌شود";return;}
+  if(!audioCtx) audioCtx=new AudioContextClass();
+  if(audioCtx.state==="suspended") await audioCtx.resume();
+  if(!noiseSource){
+   const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*4,audioCtx.sampleRate);
+   const data=buffer.getChannelData(0);
+   for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*0.32;
+   noiseSource=audioCtx.createBufferSource();noiseSource.buffer=buffer;noiseSource.loop=true;
+   const low=audioCtx.createBiquadFilter();low.type="lowpass";low.frequency.value=520;
+   const slow=audioCtx.createBiquadFilter();slow.type="lowshelf";slow.frequency.value=180;slow.gain.value=5;
+   windGain=audioCtx.createGain();windGain.gain.value=0;
+   noiseSource.connect(low);low.connect(slow);slow.connect(windGain);windGain.connect(audioCtx.destination);noiseSource.start();
+  }
+  soundOn=!soundOn;
+  windGain.gain.cancelScheduledValues(audioCtx.currentTime);
+  windGain.gain.setTargetAtTime(soundOn?0.075:0,audioCtx.currentTime,0.18);
+  btn.textContent="صدا: "+(soundOn?"روشن":"خاموش");
+ }catch(err){soundOn=false;btn.textContent="خطا در پخش صدا";}
+}
+$("soundBtn").addEventListener("click",toggleSound);
 let snowOn=true;const canvas=$("snow"),ctx=canvas.getContext("2d");let flakes=[];
 function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(110,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.5,v:Math.random()*0.7+0.25,dr:(Math.random()-.5)*.35,a:Math.random()*.65+.2}));}
 function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);if(snowOn){for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(220,247,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.dr;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0;}}requestAnimationFrame(draw);}
