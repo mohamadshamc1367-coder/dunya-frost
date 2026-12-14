@@ -1,162 +1,488 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050b13">
-<title>یک راز برای دنیا | نسخه یخی</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یک راز برای دنیا | Frost Edition</title>
+
 <style>
-:root{--bg:#050b13;--panel:rgba(12,27,42,.86);--line:rgba(135,218,255,.25);--ice:#9be7ff;--ice2:#dff8ff;--muted:#9bb9c9}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#15334a 0,#091522 42%,#03070d 100%);color:#eafaff;font-family:Tahoma,Arial,sans-serif;overflow-x:hidden}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.fog{position:fixed;inset:auto -20% -18%;height:45vh;pointer-events:none;z-index:0;background:radial-gradient(ellipse,rgba(100,190,230,.12),transparent 68%);filter:blur(22px);animation:fog 13s ease-in-out infinite alternate}
-@keyframes fog{to{transform:translateX(12%) translateY(-12%);opacity:.55}}
-.wrap{position:relative;z-index:2;width:min(760px,92vw);margin:0 auto;padding:26px 0 48px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
-.brand{font-size:12px;letter-spacing:2px;color:var(--ice);direction:ltr}
-.controls{display:flex;gap:8px;align-items:center}
-button,.choice{font:inherit;cursor:pointer}
-.small{border:1px solid var(--line);background:#0b1b2a;color:var(--ice2);border-radius:999px;padding:9px 13px;font-size:12px}
-.hero,.panel{background:linear-gradient(145deg,rgba(17,42,61,.88),rgba(5,13,23,.91));border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(12px)}
-.hero{text-align:center;padding:clamp(28px,7vw,58px) 22px;overflow:hidden;position:relative}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(180,240,255,.07),transparent 70%);transform:translateX(-100%);animation:shine 7s infinite}
-@keyframes shine{55%,100%{transform:translateX(100%)}}
-.crystal{font-size:42px;filter:drop-shadow(0 0 18px #76d9ff);margin-bottom:10px}
-h1{font-size:clamp(26px,6vw,43px);margin:8px 0;color:var(--ice2);text-shadow:0 0 24px rgba(113,211,255,.25)}
-.sub{color:var(--muted);line-height:2;font-size:14px}
-.primary{border:1px solid #a6eaff;background:linear-gradient(135deg,#d9f7ff,#6dc9f2);color:#052033;border-radius:14px;padding:14px 28px;font-weight:bold;margin-top:22px;box-shadow:0 8px 28px rgba(92,197,240,.2)}
-.panel{padding:clamp(20px,5vw,34px);display:none}
-.progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:0 2px 10px}
-.track{height:7px;background:#102536;border-radius:20px;overflow:hidden;margin-bottom:26px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#4caedb,#d8f8ff);box-shadow:0 0 16px #72d8ff;transition:width .5s}
-.stage-no{color:var(--ice);font-size:12px;letter-spacing:1px;margin-bottom:12px}
-h2{font-size:clamp(21px,4.7vw,29px);margin:0 0 13px;color:#e3f8ff}
-.prompt{color:#b6d2e0;line-height:2;font-size:15px;margin-bottom:22px}
-.answer-area{display:grid;gap:11px}
-.choice{width:100%;text-align:right;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(13,34,51,.8);color:#e8f8ff;transition:.2s}
-.choice:hover,.choice:focus{border-color:var(--ice);background:rgba(34,83,111,.55);outline:none;transform:translateY(-1px)}
-.choice.selected{border-color:#9be7ff;background:rgba(60,139,177,.3);box-shadow:0 0 0 1px rgba(155,231,255,.16)}
-.text-answer{width:100%;border:1px solid var(--line);background:#071522;color:white;border-radius:13px;padding:15px;font:inherit;outline:none}
-.text-answer:focus{border-color:var(--ice)}
-.feedback{min-height:25px;color:var(--ice);font-size:13px;margin-top:13px;line-height:1.8}
-.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
-.next{border:1px solid #8bdcff;background:#b9efff;color:#052033;border-radius:12px;padding:12px 22px;font-weight:bold}
-.next:disabled{opacity:.35;cursor:not-allowed}
-.hint{font-size:11px;color:#7f9eaf}
-.letters{display:flex;justify-content:center;gap:10px;direction:ltr;margin:20px 0}
-.letter{width:42px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;color:#4f7488;background:#081725;font-weight:bold;font-size:20px}
-.letter.on{color:#e5faff;border-color:#a6eaff;text-shadow:0 0 14px #83dcff;box-shadow:0 0 18px rgba(113,211,255,.13)}
-.final{font-size:clamp(18px,4.3vw,24px);line-height:2.25;color:#eafaff;text-align:center;white-space:pre-line}
-.footer{text-align:center;color:#648397;font-size:11px;margin-top:22px}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(ellipse at top,#10283b,#050b13 70%);
+ color:#eaf8ff;
+ font-family:Tahoma,Arial,sans-serif;
+ overflow-x:hidden;
+}
+
+.snow{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ opacity:.6;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,white 50%,transparent 55%),
+ radial-gradient(1px 1px at 70% 20%,white 50%,transparent 55%),
+ radial-gradient(2px 2px at 45% 80%,white 50%,transparent 55%),
+ radial-gradient(1px 1px at 90% 60%,white 50%,transparent 55%);
+ background-size:190px 190px;
+ animation:snow 14s linear infinite;
+}
+
+@keyframes snow{
+ to{background-position:0 190px}
+}
+
+main{
+ position:relative;
+ z-index:1;
+ width:min(720px,92vw);
+ margin:7vh auto;
+ padding:20px;
+}
+
+.card{
+ background:#091522ee;
+ border:1px solid #22445d;
+ border-radius:22px;
+ padding:clamp(20px,5vw,36px);
+ box-shadow:0 0 35px #0b5b8230;
+}
+
+h1{
+ color:#9fe8ff;
+ text-align:center;
+ font-size:clamp(24px,5vw,34px);
+ margin:0 0 10px;
+}
+
+.sub{
+ text-align:center;
+ color:#a8c8d9;
+ margin-bottom:26px;
+}
+
+.progress{
+ height:5px;
+ background:#172b3a;
+ border-radius:20px;
+ overflow:hidden;
+ margin:16px 0 25px;
+}
+
+.bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#287ca8,#b8f1ff);
+ transition:width .3s;
+}
+
+#stage{
+ color:#8edfff;
+ font-size:13px;
+ margin-bottom:10px;
+}
+
+h2{
+ font-size:20px;
+ line-height:1.8;
+ margin:0 0 18px;
+}
+
+.answers{
+ display:grid;
+ gap:10px;
+}
+
+button{
+ font:inherit;
+ color:#eaf8ff;
+ background:#0d2233;
+ border:1px solid #28516b;
+ border-radius:12px;
+ padding:13px 15px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+button:hover{
+ background:#12354c;
+ border-color:#9fe8ff;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:default;
+}
+
+input{
+ width:100%;
+ font:inherit;
+ color:#eaf8ff;
+ background:#06101a;
+ border:1px solid #28516b;
+ border-radius:12px;
+ padding:13px;
+ margin:10px 0;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:18px;
+}
+
+#feedback{
+ min-height:26px;
+ color:#9fe8ff;
+ margin-top:12px;
+ line-height:1.8;
+}
+
+.final{
+ line-height:2.2;
+ text-align:center;
+ font-size:18px;
+}
+
+.final strong{
+ color:#9fe8ff;
+}
+
+.hidden{
+ display:none;
+}
+
+.note{
+ color:#8caabd;
+ font-size:12px;
+ text-align:center;
+ margin-top:18px;
+}
 </style>
 </head>
-<body>
-<canvas id="snow"></canvas><div class="fog"></div>
-<div class="wrap">
- <div class="top">
-  <div class="brand">F R O S T · E D I T I O N</div>
-  <div class="controls">
-   <button class="small" id="soundBtn" aria-label="روشن یا خاموش کردن صدای باد">صدا: خاموش</button>
-   <button class="small" id="snowBtn">برف: روشن</button>
-  </div>
- </div>
- <section class="hero" id="welcome">
-  <div class="crystal">❄</div><div class="brand">A SECRET FOR DUNYA</div>
-  <h1>یک راز میان برف‌ها</h1>
-  <p class="sub">بیست ایستگاه کوچک؛ پر از نشانه، انتخاب و رازهای پنهان.<br>آماده‌ای مسیر یخی رو شروع کنی؟</p>
-  <button class="primary" id="start">شروع ماجرا</button>
- </section>
- <section class="panel" id="game">
-  <div class="progress-head"><span id="counter">مرحله ۱ از ۲۰</span><span id="percent">۵٪</span></div>
-  <div class="track"><div class="fill" id="fill"></div></div>
-  <div class="stage-no" id="stageNo">STAGE 01</div><h2 id="title"></h2>
-  <div class="prompt" id="prompt"></div><div class="answer-area" id="answers"></div>
-  <div class="feedback" id="feedback" aria-live="polite"></div><div class="letters" id="letters" aria-label="حروف نام پنهان"></div>
-  <div class="actions"><span class="hint" id="hint">هر انتخاب، نشانی از مسیر است.</span><button class="next" id="next" disabled>ادامه ←</button></div>
- </section>
- <section class="panel" id="ending">
-  <div class="crystal" style="text-align:center">✧ ❄ ✧</div><div class="brand" style="text-align:center">THE LAST SECRET</div>
-  <h2 style="text-align:center;margin:15px 0 22px">همه‌ی حروف کنار هم قرار گرفتند...</h2>
-  <div class="letters"><span class="letter on">D</span><span class="letter on">U</span><span class="letter on">N</span><span class="letter on">Y</span><span class="letter on">A</span></div>
-  <p class="final">راستش نمی‌دونم تو چه حسی داری ولی فقط می‌خواستم بگم ازت خوشم میاد.
-می‌ترسیدم اینو بهت بگم. لازم نیست عجله‌ای برای جواب دادن داشته باشی.</p>
-  <p class="sub" style="text-align:center;margin-top:20px">پایان این مسیر، شروع یک حرفِ نگفته است.</p>
-  <div style="text-align:center"><button class="primary" id="again">از اول دیدن</button></div>
- </section>
- <div class="footer">A SECRET FOR DUNYA · FROST EDITION</div>
-</div>
-<script>
-const stages=[
-{t:"ردّ پای اول",p:"روی برف‌ها سه ردپا می‌بینی. کدام‌یک به نظرت مسیر یک ماجراجویی را نشان می‌دهد؟",o:["ردپاهایی که به سمت نور می‌روند","ردپاهایی که دور خودشان می‌چرخند","ردپاهایی که ناگهان ناپدید می‌شوند"],f:"هر مسیری با یک قدم شروع می‌شود."},
-{t:"پیام یخ‌زده",p:"روی شیشه نوشته شده: «چیزی که هرچه بیشتر تقسیمش کنی، بیشتر می‌شود.» جواب چیست؟",o:["سکوت","مهربانی","سایه"],a:1,f:"بعضی چیزها با بخشیدن کم نمی‌شوند."},
-{t:"انتخاب کریستال",p:"سه کریستال پیدا کرده‌ای. کدام را برمی‌داری؟",o:["آبی روشن؛ آرام و شفاف","نقره‌ای؛ سرد و مرموز","شفاف؛ ساده و بی‌رنگ"],f:"انتخابت ثبت شد؛ کریستال مسیرت را روشن می‌کند."},
-{t:"کلمه‌ی پنهان",p:"حرف‌های به‌هم‌ریخته را مرتب کن: «د ـ ا ـ م ـ ت ـ ع ـ ا». کلمه‌ی مخفی چیست؟",input:true,placeholder:"جوابت را بنویس…",accept:["اعتماد"],f:"اعتماد، کلیدی است که با صداقت معنا پیدا می‌کند."},
-{t:"دو راهی برفی",p:"اگر در یک روز سرد فقط یک چیز همراهت باشد، کدام را انتخاب می‌کنی؟",o:["یک نامه‌ی دست‌نویس","یک چراغ کوچک","یک نقشه‌ی ناشناخته"],f:"گاهی انتخاب‌های کوچک، خاطره می‌سازند."},
-{t:"حافظه‌ی کوتاه",p:"این سه نماد را به خاطر بسپار: ❄︎  ✦  ◇  حالا کدام نماد وسط بود؟",o:["❄︎","✦","◇"],a:1,f:"حواست به جزئیات بود."},
-{t:"دروازه‌ی سه‌قفل",p:"برای باز شدن دروازه باید یک ویژگی انتخاب کنی. کدام کلید را امتحان می‌کنی؟",o:["صداقت","شجاعت","صبوری"],f:"قفل اول باز شد؛ راه ادامه دارد."},
-{t:"حروف گمشده",p:"کدام حرف در ابتدای واژه‌ی «یخ» قرار دارد؟",o:["ی","خ","ا"],a:0,f:"یک نشانه‌ی دیگر از دل برف پیدا شد."},
-{t:"پنجره‌ی خیال",p:"پشت پنجره‌ی یخ‌زده چه منظره‌ای را ترجیح می‌دهی؟",o:["جنگل سفید و ساکت","دریاچه‌ی یخ‌زده زیر ماه","شهری با چراغ‌های دور"],f:"تصویر انتخابی‌ات در دفتر این سفر ماند."},
-{t:"رمز برف",p:"رمز این مرحله یک کلمه است: چیزی که بعد از شب می‌آید چیست؟",input:true,placeholder:"کلمه را بنویس…",accept:["صبح"],f:"تاریکی همیشگی نیست."},
-{t:"نشانه‌ی مخفی",p:"کدام مورد با بقیه فرق دارد؟",o:["❄️","🌨️","🌻"],a:2,f:"چشم تیزبینت نشانه را پیدا کرد."},
-{t:"یک سؤال ساده",p:"کدام صدا بیشتر به یک شب زمستانی می‌آید؟",o:["صدای آرام باد","صدای موج‌های بلند","صدای شلوغی شهر"],f:"صدای زمستان در این مسیر آرام می‌ماند."},
-{t:"پازل ترتیب",p:"از سردترین تا گرم‌ترین، کدام ترتیب منطقی‌تر است؟",o:["یخ ← برف ← آب","آب ← برف ← یخ","برف ← آب ← یخ"],a:0,f:"قطعه‌ی پازل در جای خودش نشست."},
-{t:"نامه‌ی بی‌نام",p:"یک نامه‌ی بی‌نام پیدا می‌کنی. اولین کار تو چیست؟",o:["با دقت بازش می‌کنم","دنبال فرستنده می‌گردم","برای بعد نگهش می‌دارم"],f:"هر نامه‌ای داستانی پشت خودش دارد."},
-{t:"راز سه نشانه",p:"کدام سه‌تایی حس زمستان را بهتر منتقل می‌کند؟",o:["برف، سکوت، نور ماه","آفتاب، شن، موج","برگ، باران، رعد"],a:0,f:"سه نشانه کنار هم قرار گرفتند."},
-{t:"مسیر ستاره‌ها",p:"اگر یک ستاره راهنمایت باشد، کدام ویژگی را از آن می‌خواهی؟",o:["ثبات","درخشش","جهت‌نمایی"],f:"ستاره‌ی راهنما روشن ماند."},
-{t:"حرف ناگفته",p:"گاهی گفتن یک حرف سخت است. کدام راه را انتخاب می‌کنی؟",o:["آرام و صادقانه می‌گویم","اول کمی زمان می‌خواهم","آن را در قالب یک نامه می‌نویسم"],f:"هر کسی زمان خودش را برای گفتن پیدا می‌کند."},
-{t:"آخرین معما",p:"من دیده نمی‌شوم، اما می‌توانم بین دو نفر ساخته شوم؛ با دروغ ضعیف و با صداقت قوی می‌شوم. من چیست؟",input:true,placeholder:"جواب معما…",accept:["اعتماد"],f:"جواب درست، اعتماد است."},
-{t:"دروازه‌ی نهایی",p:"به آخر مسیر نزدیک شدی. برای باز شدن دروازه، یک نشانه انتخاب کن:",o:["❄️ یک دانه برف","✧ یک ستاره","◇ یک کریستال"],f:"دروازه آرام‌آرام باز می‌شود..."},
-{t:"پنج حرف",p:"حروفی که در طول مسیر پیدا شدند، کنار هم یک اسم ساختند. آماده‌ای راز آخر را ببینی؟",o:["آماده‌ام"],f:"تمام نشانه‌ها به یک نام می‌رسیدند: دنیا."}
-];
-const faDigits=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-let index=0,chosen=false,unlocked=0;
-const $=id=>document.getElementById(id);
-function renderLetters(){$("letters").innerHTML="DUNYA".split("").map((c,i)=>`<span class="letter ${i<unlocked?"on":""}">${i<unlocked?c:"·"}</span>`).join("");}
-function showStage(){
- const s=stages[index];chosen=false;$("next").disabled=true;$("feedback").textContent="";$("title").textContent=s.t;$("prompt").textContent=s.p;
- $("stageNo").textContent="STAGE "+String(index+1).padStart(2,"0");$("counter").textContent=`مرحله ${faDigits(index+1)} از ۲۰`;
- $("percent").textContent=faDigits(Math.round((index+1)/20*100))+"٪";$("fill").style.width=((index+1)/20*100)+"%";$("answers").innerHTML="";
- if(s.input){let inp=document.createElement("input");inp.className="text-answer";inp.placeholder=s.placeholder;inp.autocomplete="off";inp.addEventListener("input",()=>{chosen=s.accept.some(x=>inp.value.trim().replace(/\s/g,"")===x.replace(/\s/g,""));$("next").disabled=!chosen;});$("answers").append(inp);}
- else s.o.forEach((v,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>{[...$("answers").children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected");chosen=true;$("next").disabled=false;};$("answers").append(b);});
- $("hint").textContent="هر انتخاب، نشانی از مسیر است.";renderLetters();
-}
-$("start").onclick=()=>{$("welcome").style.display="none";$("game").style.display="block";showStage();};
-$("next").onclick=()=>{if(!chosen)return;const s=stages[index];$("feedback").textContent=s.f;unlocked=Math.min(5,Math.floor((index+1)/4));renderLetters();$("next").disabled=true;$("next").textContent=index===19?"دیدن پیام پایانی":"ادامه ←";setTimeout(()=>{index++;if(index>=stages.length){$("game").style.display="none";$("ending").style.display="block";}else{$("next").textContent="ادامه ←";showStage();}},650);};
-$("again").onclick=()=>{index=0;unlocked=0;$("ending").style.display="none";$("game").style.display="none";$("welcome").style.display="block";};
 
-/* صدای باد: ساخت و فعال‌سازی فقط پس از لمس دکمه، سازگارتر با مرورگر موبایل */
-let soundOn=false,audioCtx=null,noiseSource=null,windGain=null;
-async function toggleSound(){
- const btn=$("soundBtn");
- try{
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass){btn.textContent="صدا پشتیبانی نمی‌شود";return;}
-  if(!audioCtx) audioCtx=new AudioContextClass();
-  if(audioCtx.state==="suspended") await audioCtx.resume();
-  if(!noiseSource){
-   const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*4,audioCtx.sampleRate);
-   const data=buffer.getChannelData(0);
-   for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*0.32;
-   noiseSource=audioCtx.createBufferSource();noiseSource.buffer=buffer;noiseSource.loop=true;
-   const low=audioCtx.createBiquadFilter();low.type="lowpass";low.frequency.value=520;
-   const slow=audioCtx.createBiquadFilter();slow.type="lowshelf";slow.frequency.value=180;slow.gain.value=5;
-   windGain=audioCtx.createGain();windGain.gain.value=0;
-   noiseSource.connect(low);low.connect(slow);slow.connect(windGain);windGain.connect(audioCtx.destination);noiseSource.start();
-  }
-  soundOn=!soundOn;
-  windGain.gain.cancelScheduledValues(audioCtx.currentTime);
-  windGain.gain.setTargetAtTime(soundOn?0.075:0,audioCtx.currentTime,0.18);
-  btn.textContent="صدا: "+(soundOn?"روشن":"خاموش");
- }catch(err){soundOn=false;btn.textContent="خطا در پخش صدا";}
+<body>
+
+<div class="snow"></div>
+
+<main>
+<section class="card">
+
+<h1>یک راز برای دنیا</h1>
+<div class="sub">
+FROST EDITION · یک مسیر کوچک میان برف و سکوت
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div id="game">
+
+<div id="stage">مرحله ۱ از ۲۰</div>
+<h2 id="question"></h2>
+
+<div class="answers" id="answers"></div>
+
+<div id="feedback"></div>
+
+<div class="controls">
+<button id="next" disabled>ادامه ←</button>
+<button id="reset">شروع دوباره</button>
+</div>
+
+</div>
+
+<div id="ending" class="hidden">
+
+<div class="final">
+
+<p>
+راستش نمی‌دونم تو چه حسی داری، ولی
+<strong>فقط می‌خواستم بگم ازت خوشم میاد.</strong>
+</p>
+
+<p>
+می‌ترسیدم اینو بهت بگم.
+لازم نیست عجله‌ای برای جواب دادن داشته باشی.
+</p>
+
+</div>
+
+<div class="controls">
+<button id="again">از اول</button>
+</div>
+
+</div>
+
+<div class="controls">
+<button id="sound">♫ صدای باد: خاموش</button>
+</div>
+
+<div class="note">
+برای این راز، جواب درست یا غلطی وجود ندارد. ❄
+</div>
+
+</section>
+</main>
+
+<script>
+
+const stages = [
+
+["کدوم مسیر رو به نور نزدیک‌تر می‌دونی؟",["مسیر آرام","مسیر ناشناخته","مسیر روشن"]],
+
+["چی هرچی تقسیمش کنی بیشتر می‌شه؟",["مهربونی","سرما","سکوت"],0],
+
+["کدوم کریستال رو انتخاب می‌کنی؟",["آبی","شفاف","یخی"]],
+
+["حروف رو مرتب کن تا یک کلمه بسازی: «د ـ ا ـ م ـ ت ـ ع ـ ا»",null,"اعتماد"],
+
+["تو یه روز سرد چی همراهت می‌بری؟",["شال","کت","یه نوشیدنی گرم"]],
+
+["نماد وسط کدومه؟ ❄︎ ✦ ◇",["❄︎","✦","◇"],1],
+
+["کدوم ویژگی برات مهم‌تره؟",["صداقت","اعتماد","مهربونی"]],
+
+["اولین حرف کلمهٔ «یخ» چیه؟",null,"ی"],
+
+["کدوم منظره رو انتخاب می‌کنی؟",["برف روی درخت‌ها","شب پرستاره","ماه روی یخ"]],
+
+["بعد از شب چی میاد؟",["صبح","ظهر","غروب"],0],
+
+["کدوم نماد با بقیه فرق داره؟ ❄️ ❄️ 🌻 ❄️",["❄️","🌻","❄️"],1],
+
+["صدای مناسب زمستون چیه؟",["باد آروم","بارش برف","سکوت"]],
+
+["از سرد به گرم مرتب کن: یخ، برف، آب",null,"یخ ← برف ← آب"],
+
+["اگه نامه‌ای ناشناس بگیری، اول چی کار می‌کنی؟",["بازش می‌کنم","کنجکاو می‌شم","با آرامش می‌خونم"]],
+
+["سه چیز زمستونی رو انتخاب کن",["برف، سکوت، نور ماه","آفتاب، دریا، گرما","گل، بارون، تابستون"],0],
+
+["ستاره راهنما چه ویژگی‌ای داره؟",["جهت رو نشون می‌ده","نور نداره","ناپدید می‌شه"],0],
+
+["وقتی حرف سختی می‌شنوی چطور برخورد می‌کنی؟",["فکر می‌کنم","گوش می‌دم","آروم می‌مونم"]],
+
+["معمای اعتماد: پایهٔ رابطهٔ خوب چیه؟",["اعتماد","ظاهر","حدس"],0],
+
+["کدوم نماد رو دوست داری؟",["❄","✦","◇"]],
+
+["حروف پنهان این مسیر، نام «DUNYA» رو می‌سازن.",["ادامه مسیر","آماده‌ام","بریم"],0]
+
+];
+
+let idx = 0;
+let chosen = false;
+let audioCtx = null;
+let osc = null;
+let gain = null;
+let soundOn = false;
+
+const $ = id => document.getElementById(id);
+
+function render(){
+
+ chosen = false;
+
+ $("next").disabled = true;
+ $("feedback").textContent = "";
+
+ $("stage").textContent = `مرحله ${idx+1} از ۲۰`;
+
+ $("bar").style.width = (idx/20*100) + "%";
+
+ $("question").textContent = stages[idx][0];
+
+ $("answers").innerHTML = "";
+
+ const opts = stages[idx][1];
+
+ if(opts){
+
+  opts.forEach((v,i)=>{
+
+   const b = document.createElement("button");
+
+   b.textContent = v;
+
+   b.onclick = ()=>select(i,v);
+
+   $("answers").appendChild(b);
+
+  });
+
+ }else{
+
+  const inp = document.createElement("input");
+
+  inp.placeholder = "جوابت رو بنویس…";
+
+  inp.autocomplete = "off";
+
+  const b = document.createElement("button");
+
+  b.textContent = "ثبت پاسخ";
+
+  b.onclick = ()=>{
+
+   const val = inp.value.trim();
+
+   if(!val){
+
+    $("feedback").textContent = "یه جواب وارد کن.";
+
+    return;
+
+   }
+
+   if(idx===3 && !val.includes("اعتماد")){
+
+    $("feedback").textContent = "یه بار دیگه امتحان کن.";
+
+    return;
+
+   }
+
+   if(idx===7 && val!=="ی"){
+
+    $("feedback").textContent = "حرف اول کلمه رو وارد کن.";
+
+    return;
+
+   }
+
+   if(idx===12 && !val.includes("یخ")){
+
+    $("feedback").textContent = "ترتیب رو دوباره بررسی کن.";
+
+    return;
+
+   }
+
+   select(0,val);
+
+  };
+
+  $("answers").append(inp,b);
+
+ }
+
 }
-$("soundBtn").addEventListener("click",toggleSound);
-let snowOn=true;const canvas=$("snow"),ctx=canvas.getContext("2d");let flakes=[];
-function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(110,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.5,v:Math.random()*0.7+0.25,dr:(Math.random()-.5)*.35,a:Math.random()*.65+.2}));}
-function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);if(snowOn){for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(220,247,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.dr;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0;}}requestAnimationFrame(draw);}
-$("snowBtn").onclick=()=>{snowOn=!snowOn;$("snowBtn").textContent="برف: "+(snowOn?"روشن":"خاموش");};
-addEventListener("resize",resize);resize();draw();
+
+function select(i,v){
+
+ if(chosen)return;
+
+ chosen = true;
+
+ document.querySelectorAll(".answers button").forEach(b=>b.disabled=true);
+
+ $("feedback").textContent = "انتخابت ثبت شد. ❄";
+
+ $("next").disabled = false;
+
+}
+
+$("next").onclick = ()=>{
+
+ if(!chosen)return;
+
+ idx++;
+
+ if(idx>=stages.length){
+
+  $("game").classList.add("hidden");
+
+  $("ending").classList.remove("hidden");
+
+  $("bar").style.width = "100%";
+
+ }else{
+
+  render();
+
+ }
+
+};
+
+function reset(){
+
+ idx = 0;
+
+ $("ending").classList.add("hidden");
+
+ $("game").classList.remove("hidden");
+
+ render();
+
+}
+
+$("reset").onclick = reset;
+
+$("again").onclick = reset;
+
+$("sound").onclick = ()=>{
+
+ try{
+
+  if(!audioCtx){
+
+   audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+
+   osc = audioCtx.createOscillator();
+
+   gain = audioCtx.createGain();
+
+   osc.type = "sine";
+
+   osc.frequency.value = 95;
+
+   gain.gain.value = 0;
+
+   osc.connect(gain);
+
+   gain.connect(audioCtx.destination);
+
+   osc.start();
+
+  }
+
+  soundOn = !soundOn;
+
+  if(soundOn){
+
+   audioCtx.resume();
+
+   gain.gain.setTargetAtTime(.018,audioCtx.currentTime,.25);
+
+   $("sound").textContent = "♫ صدای باد: روشن";
+
+  }else{
+
+   gain.gain.setTargetAtTime(0,audioCtx.currentTime,.2);
+
+   $("sound").textContent = "♫ صدای باد: خاموش";
+
+  }
+
+ }catch(e){
+
+  $("sound").textContent = "صدا در این مرورگر پشتیبانی نمی‌شود";
+
+ }
+
+};
+
+render();
+
 </script>
+
 </body>
 </html>
