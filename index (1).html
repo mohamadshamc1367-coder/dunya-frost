@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNYA — Frost</title>
+<style>
+:root{--ice:#9beaff;--blue:#43c9f5;--green:#57e6a2;--bg:#05090e;--panel:#0b141d;--line:#183344}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#173448 0,#08111a 42%,#030609 100%);color:#eaf8ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+#gate{min-height:100vh;display:grid;place-items:center;padding:22px}
+.login{width:min(420px,100%);background:linear-gradient(145deg,#101f2a,#070d13);border:1px solid #28516a;border-radius:22px;padding:30px;box-shadow:0 20px 70px #000b;text-align:center}
+.mark{font-size:13px;letter-spacing:7px;color:var(--ice);margin-bottom:18px}
+h1{font-size:32px;letter-spacing:4px;margin:0 0 8px}
+.sub{color:#8ba8b8;font-size:13px;line-height:2;margin-bottom:24px}
+input{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #31566b;background:#050b10;color:white;outline:none;text-align:center}
+input:focus{border-color:var(--ice);box-shadow:0 0 0 3px #8be5ff18}
+button{border:0;border-radius:12px;padding:13px 20px;background:linear-gradient(90deg,#4bc9f3,#a2efff);color:#041018;font-weight:bold;cursor:pointer}
+.login button{width:100%;margin-top:12px}
+#error{color:#ff8792;font-size:12px;min-height:20px;margin-top:10px}
+#site{display:none;max-width:1000px;margin:auto;padding:26px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 26px;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;letter-spacing:5px;color:var(--ice);font-weight:bold}
+.status{font-size:11px;color:#8da9b8;border:1px solid #244253;padding:8px 12px;border-radius:30px}
+.hero{text-align:center;padding:55px 10px 38px}
+.hero h2{font-size:clamp(28px,6vw,48px);margin:0 0 14px;letter-spacing:3px}
+.hero p{color:#91aebb;line-height:2;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#101d27,#080e14);border:1px solid var(--line);border-radius:17px;padding:22px;min-height:145px}
+.number{font-size:34px;font-weight:bold;margin-bottom:12px}
+.blue{color:var(--blue)}.green{color:var(--green)}.ice{color:var(--ice)}
+.card h3{margin:0 0 8px;font-size:16px}.card p{margin:0;color:#91aab8;font-size:12px;line-height:1.9}
+.secret{margin-top:18px;padding:22px;border:1px dashed #31566b;border-radius:17px;background:#08121a}
+.secret h3{margin:0 0 10px;color:var(--ice)}
+.secret p{color:#9bb2bf;font-size:13px;line-height:2}
+.secret input{max-width:360px;display:block;margin:12px auto}
+#secretResult{color:var(--green);text-align:center;min-height:22px;font-size:13px}
+footer{text-align:center;color:#557080;font-size:11px;margin-top:38px;letter-spacing:2px}
+@media(max-width:520px){header{align-items:flex-start}.brand{font-size:18px}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<section id="gate">
+ <div class="login">
+  <div class="mark">F R O S T   /   D U N Y A</div>
+  <h1>DUNYA</h1>
+  <div class="sub">A PRIVATE SPACE<br>ورود به فضای اختصاصی</div>
+  <input id="pass" type="password" placeholder="رمز ورود" autocomplete="off">
+  <button onclick="enter()">ENTER</button>
+  <div id="error"></div>
+ </div>
+</section>
+<main id="site">
+ <header><div class="brand">DUNYA</div><div class="status">FROST SYSTEM · ONLINE</div></header>
+ <section class="hero">
+  <h2>WELCOME TO DUNYA</h2>
+  <p>فضایی ساده، تاریک و یخی؛ بدون شلوغی اضافه.</p>
+ </section>
+ <section class="grid">
+  <article class="card"><div class="number blue">06</div><h3>ESPADA SIX</h3><p>شماره شش · رنگ آبی یخی</p></article>
+  <article class="card"><div class="number green">03</div><h3>ESPADA THREE</h3><p>شماره سه · رنگ سبز</p></article>
+  <article class="card"><div class="number ice">01</div><h3>FROST</h3><p>سکوت، تمرکز و تعادل.</p></article>
+ </section>
+ <section class="secret">
+  <h3>THE HIDDEN QUESTION</h3>
+  <p>چیزی که وقتی به کسی داده شود، ارزشمند است و شکستن آن به‌سادگی جبران نمی‌شود؛ چیست؟</p>
+  <input id="answer" type="text" placeholder="پاسخ مخفی">
+  <div style="text-align:center"><button onclick="checkAnswer()">CHECK</button></div>
+  <div id="secretResult"></div>
+ </section>
+ <footer>DUNYA · FROST EDITION</footer>
+</main>
+<script>
+function enter(){
+ const value=document.getElementById('pass').value;
+ if(value==='ICE2026'){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('site').style.display='block';
+ }else document.getElementById('error').textContent='رمز ورود اشتباه است.';
+}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+function checkAnswer(){
+ const v=document.getElementById('answer').value.trim();
+ document.getElementById('secretResult').textContent=(v==='اعتماد')?'پاسخ درست است.':'پاسخ درست نیست.';
+}
+</script>
+</body>
+</html>
